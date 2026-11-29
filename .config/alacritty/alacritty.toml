@@ -1,0 +1,41 @@
+[window]
+opacity = 0.90
+padding = { x = 8, y = 8 }
+
+[font]
+normal = { family = "monospace", style = "Regular" }
+bold = { family = "monospace", style = "Bold" }
+italic = { family = "monospace", style = "Italic" }
+size = 11.0
+
+[colors.primary]
+background = "#161422"
+foreground = "#ebe5f2"
+
+[colors.cursor]
+text = "#161422"
+cursor = "#e07a96"
+
+[colors.selection]
+text = "#f5eef8"
+background = "#342942"
+
+[colors.normal]
+black   = "#161422"
+red     = "#dc6b7c"
+green   = "#66c2b2"
+yellow  = "#e39a78"
+blue    = "#7898f2"
+magenta = "#e07a96"
+cyan    = "#6ec3e8"
+white   = "#d8d0e3"
+
+[colors.bright]
+black   = "#4b4463"
+red     = "#ea8493"
+green   = "#82d6c7"
+yellow  = "#edb092"
+blue    = "#94b0fc"
+magenta = "#ec94ad"
+cyan    = "#8bd3f2"
+white   = "#f2edf7"
