@@ -1,0 +1,58 @@
+{
+    "name": "Foxy Garden Vibrant",
+    "globals": {
+        "background": "#1e1512",
+        "foreground": "#e8dfd5",
+        "caret": "#ff5c9d",
+        "line_highlight": "#2a1e1a",
+        "selection": "#422d26",
+        "invisibles": "#694c42",
+        "gutter": "#17100e",
+        "gutter_foreground": "#8f7970",
+        "find_highlight": "#ffd166",
+        "find_highlight_foreground": "#1e1512"
+    },
+    "rules": [
+        {
+            "name": "Comments & Comment Hash",
+            "scope": "comment, comment.line, punctuation.definition.comment",
+            "foreground": "#9aa3ad",
+            "font_style": "italic"
+        },
+        {
+            "name": "Strings & Printed Messages",
+            "scope": "string",
+            "foreground": "#ffd166"
+        },
+        {
+            "name": "Variables & Parameters",
+            "scope": "variable",
+            "foreground": "#c084fc"
+        },
+        {
+            "name": "Keywords & Storage",
+            "scope": "keyword, storage",
+            "foreground": "#ff5c9d"
+        },
+        {
+            "name": "Functions",
+            "scope": "entity.name.function, support.function",
+            "foreground": "#38bdf8"
+        },
+        {
+            "name": "Coral Constants, Types & Classes",
+            "scope": "constant, entity.name.type, support.type, support.class, entity.name.tag",
+            "foreground": "#ff4d3a"
+        },
+        {
+            "name": "Operators",
+            "scope": "keyword.operator",
+            "foreground": "#ffffff"
+        },
+        {
+            "name": "Brackets, Dollar & Punctuation",
+            "scope": "punctuation, meta.brace, punctuation.definition.variable",
+            "foreground": "#39ff88"
+        }
+    ]
+}

@@ -1,0 +1,58 @@
+{
+    "name": "Morning Moon Walk",
+    "globals": {
+        "background": "#f4efe6",
+        "foreground": "#2f2b25",
+        "caret": "#bf5c39",
+        "line_highlight": "#e8e0d4",
+        "selection": "#dfd3be",
+        "invisibles": "#c4b9a8",
+        "gutter": "#e8e0d4",
+        "gutter_foreground": "#968a7a",
+        "find_highlight": "#bf7739",
+        "find_highlight_foreground": "#f4efe6"
+    },
+    "rules": [
+        {
+            "name": "Comments",
+            "scope": "comment",
+            "foreground": "#7a818a",
+            "font_style": "italic"
+        },
+        {
+            "name": "Strings",
+            "scope": "string",
+            "foreground": "#bf3958"
+        },
+        {
+            "name": "Numbers & Constants",
+            "scope": "constant.numeric, constant.language, constant.character",
+            "foreground": "#bf7739"
+        },
+        {
+            "name": "Keywords & Storage",
+            "scope": "keyword, storage.type, storage.modifier",
+            "foreground": "#3958bf"
+        },
+        {
+            "name": "Functions & Methods",
+            "scope": "entity.name.function, support.function",
+            "foreground": "#39bf58"
+        },
+        {
+            "name": "Classes & Types",
+            "scope": "entity.name.type, support.type, support.class",
+            "foreground": "#9f39bf"
+        },
+        {
+            "name": "Variables & Properties",
+            "scope": "variable, variable.other.property, support.variable",
+            "foreground": "#2f2b25"
+        },
+        {
+            "name": "Operators & Punctuation",
+            "scope": "keyword.operator, punctuation",
+            "foreground": "#6e5643"
+        }
+    ]
+}

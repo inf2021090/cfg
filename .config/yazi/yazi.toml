@@ -1,0 +1,24 @@
+[mgr]
+ratio          = [1, 4, 3]
+sort_by        = "natural"
+sort_dir_first = true
+show_hidden    = false
+linemode       = "size"
+
+[opener]
+edit = [
+    { run = 'vim %s', block = true, desc = "Edit in Vim" },
+]
+gui-edit = [
+    { run = 'subl %s', orphan = true, desc = "Open in Sublime Text" },
+]
+open = [
+    { run = 'xdg-open %s1', desc = "Open" },
+]
+
+[open]
+prepend_rules = [
+    { mime = "text/*", use = [ "edit", "gui-edit" ] },
+    { mime = "application/json", use = [ "edit", "gui-edit" ] },
+    { mime = "application/x-shellscript", use = [ "edit", "gui-edit" ] },
+]

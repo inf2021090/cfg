@@ -1,0 +1,37 @@
+[mgr]
+cwd = { fg = "#05d9e8", bold = true }
+
+# Selected item (Neon Magenta)
+hovered         = { fg = "#01012b", bg = "#ff2a6d", bold = true }
+preview_hovered = { underline = true }
+
+# Find / Search
+find_keyword  = { fg = "#f9c80e", italic = true, bold = true }
+find_position = { fg = "#ff2a6d", bg = "reset", italic = true }
+
+# Marked files
+marker_copied   = { fg = "#01012b", bg = "#05d9e8" }
+marker_cut      = { fg = "#01012b", bg = "#ff2a6d" }
+marker_selected = { fg = "#01012b", bg = "#f9c80e" }
+
+# Borders (Neon Cyan)
+border_symbol = "\u2502"
+border_style  = { fg = "#05d9e8" }
+
+[status]
+separator_open  = "\ue0b6"
+separator_close = "\ue0b4"
+separator_style = { fg = "#ff2a6d", bg = "#ff2a6d" }
+
+mode_normal = { fg = "#01012b", bg = "#05d9e8", bold = true }
+mode_select = { fg = "#01012b", bg = "#f9c80e", bold = true }
+mode_unset  = { fg = "#01012b", bg = "#ff2a6d", bold = true }
+
+[filetype]
+rules = [
+    { url = "*/", fg = "#05d9e8", bold = true },
+    { url = "*", is = "exec", fg = "#00ff9f", bold = true },
+    { mime = "image/*", fg = "#d300c5" },
+    { mime = "video/*", fg = "#d300c5" },
+    { mime = "application/{zip,gzip,x-tar,x-bzip*,x-xz,x-7z-compressed}", fg = "#ff2a6d" },
+]

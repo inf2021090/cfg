@@ -1,0 +1,116 @@
+#!/usr/bin/env bash
+
+FONTS_BASE_DIR="$HOME/.local/share/fonts"
+TMP_DIR=$(mktemp -d)
+
+cleanup() {
+    rm -rf "$TMP_DIR"
+}
+trap cleanup EXIT
+
+# Function to search installed fonts (with paths) and available Nerd Fonts
+search_fonts() {
+    local query="$1"
+    if [ -z "$query" ]; then
+        echo "❌ Please provide a font name to search."
+        echo "Usage: font-install find <font_name>"
+        exit 1
+    fi
+
+    echo "🔍 Searching installed fonts matching '$query'..."
+    local local_matches
+    local_matches=$(fc-list : family file | grep -i "$query" | sort -u)
+
+    if [ -n "$local_matches" ]; then
+        echo "✅ Installed on system (Path : Font Name):"
+        echo "$local_matches" | while IFS=: read -r filepath family; do
+            echo "  📂 $filepath  -->  🏷️  ${family## }"
+        done
+    else
+        echo "⚠️  No local fonts found matching '$query'."
+    fi
+
+    echo ""
+    echo "🌐 Checking available Nerd Fonts online matching '$query'..."
+    local remote_matches
+    remote_matches=$(curl -s "https://api.github.com/repos/ryanoasis/nerd-fonts/contents/patched-fonts" \
+        | grep '"name":' | cut -d'"' -f4 | grep -i "$query")
+
+    if [ -n "$remote_matches" ]; then
+        echo "✅ Available to install via 'font-install <Name>':"
+        echo "$remote_matches" | sed 's/^/  ⬇️  /'
+    else
+        echo "⚠️  No matching Nerd Fonts found online."
+    fi
+}
+
+install_archive() {
+    local archive="$1"
+    local name
+    name=$(basename "$archive" | sed -E 's/\.(zip|tar\.xz|tar\.gz|tgz)$//')
+    local target_dir="$FONTS_BASE_DIR/$name"
+
+    mkdir -p "$target_dir"
+    echo "📦 Extracting: $name -> $target_dir"
+
+    case "$archive" in
+        *.zip)
+            unzip -oq "$archive" -d "$target_dir"
+            ;;
+        *.tar.xz|*.tar.gz|*.tgz)
+            tar -xf "$archive" -C "$target_dir"
+            ;;
+        *)
+            echo "⚠️  Unsupported archive format: $archive"
+            return 1
+            ;;
+    esac
+
+    # Remove unnecessary documentation and Windows-specific files
+    find "$target_dir" -type f \( -name "*Windows*" -o -iname "*.md" -o -iname "*.txt" -o -iname "LICENSE*" \) -delete
+}
+
+# Case 0: Search / Find mode
+if [[ "$1" == "find" || "$1" == "search" ]]; then
+    search_fonts "$2"
+    exit 0
+fi
+
+# Case 1: No argument provided -> Scan ~/Downloads for font archives
+if [ -z "$1" ]; then
+    echo "🔍 Scanning ~/Downloads for compressed font archives..."
+    shopt -s nullglob
+    files=("$HOME/Downloads"/*.zip "$HOME/Downloads"/*.tar.xz "$HOME/Downloads"/*.tar.gz)
+    if [ ${#files[@]} -eq 0 ]; then
+        echo "❌ No .zip, .tar.xz, or .tar.gz files found in ~/Downloads."
+        echo "Usage:"
+        echo "  font-install find <name>         (Search installed & Nerd Fonts)"
+        echo "  font-install <NerdFont_Name>     (Download & install Nerd Font)"
+        echo "  font-install <path/to/archive>   (Install local archive)"
+        exit 1
+    fi
+    for f in "${files[@]}"; do
+        install_archive "$f"
+    done
+
+# Case 2: Argument is a valid local file path
+elif [ -f "$1" ]; then
+    install_archive "$1"
+
+# Case 3: Argument is a Nerd Font name -> Download from GitHub releases
+else
+    FONT_NAME="$1"
+    ZIP_URL="https://github.com/ryanoasis/nerd-fonts/releases/latest/download/${FONT_NAME}.zip"
+    echo "⬇️  Downloading $FONT_NAME from Nerd Fonts..."
+    if curl -fLo "$TMP_DIR/${FONT_NAME}.zip" "$ZIP_URL"; then
+        install_archive "$TMP_DIR/${FONT_NAME}.zip"
+    else
+        echo "❌ Could not find local file or Nerd Font named '$FONT_NAME'."
+        echo "💡 Tip: Try 'font-install find $FONT_NAME' to check the exact name."
+        exit 1
+    fi
+fi
+
+echo "🔄 Updating system font cache..."
+fc-cache -fv "$FONTS_BASE_DIR" > /dev/null
+echo "✅ Font installation complete!"

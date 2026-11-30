@@ -1,0 +1,19 @@
+[[mgr.prepend_keymap]]
+on   = [ "<C-h>" ]
+run  = "hidden toggle"
+desc = "Toggle hidden files"
+
+[[mgr.prepend_keymap]]
+on   = [ "E" ]
+run  = 'shell "subl %s1" --orphan'
+desc = "Open directly in Sublime Text"
+
+[[mgr.prepend_keymap]]
+on   = [ "F" ]
+run  = 'shell "$HOME/Scripts/font-install %s1" --block --confirm'
+desc = "Install selected font archive"
+
+[[mgr.prepend_keymap]]
+on   = [ "T" ]
+run  = 'shell "kitty &" --confirm'
+desc = "Open Kitty in current directory"

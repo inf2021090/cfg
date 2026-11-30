@@ -4,6 +4,9 @@ HISTSIZE=10000
 SAVEHIST=10000
 setopt histignorealldups sharehistory appendhistory inc_append_history
 
+if [ -f "$HOME/.local/share/icons-in-terminal/icons_bash.sh" ]; then
+    source "$HOME/.local/share/icons-in-terminal/icons_bash.sh"
+fi
 # --- 2. KEYBINDINGS (Για να δουλεύουν σωστά Home, End, Delete, Ctrl+Βελάκια) ---
 bindkey -e
 bindkey '^[[H' beginning-of-line        # Home
@@ -36,8 +39,10 @@ zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
 zstyle ':completion:*:kill:*' command 'ps -u $USER -o pid,%cpu,tty,cputime,cmd'
 
 # --- 4. ΧΡΗΣΙΜΑ ALIASES ---
-alias ls='ls --color=auto'
-alias ll='ls -lah --color=auto'
+#alias ls='ls --color=auto'
+#alias ll='ls -lah --color=auto'
+alias ls='lsd'
+alias lf='yazi'
 alias grep='grep --color=auto'
 
 # Yazi wrapper: όταν κλείνεις το yazi με 'q', σε αφήνει στον φάκελο που ήσουν
